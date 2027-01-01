@@ -279,7 +279,7 @@
       void campo.offsetWidth;
       campo.classList.add('error');
       campo.select();
-      if (aviso) { aviso.textContent = 'Esa no es la palabra 😏'; aviso.classList.add('mal'); }
+      if (aviso) { aviso.textContent = 'Esa no es la palabra'; aviso.classList.add('mal'); }
     });
   })();
 
