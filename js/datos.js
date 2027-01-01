@@ -5,11 +5,12 @@ const DATOS = {
 
   nombre: "Adá",
 
-  // ---------- Palabra clave de la portada ----------
-  // La página pide esta palabra para abrirse. Si la cambias, avísale a Adá.
-  // Déjala vacía ("") si no quieres clave.
-  clave: "adita",
-  clavePista: "Pista: como te llamo yo a ti",
+  // ---------- Pregunta clave de la portada ----------
+  // La página pide responder esta pregunta para abrirse. La respuesta no está
+  // escrita aquí, solo su huella (hash). Para cambiarla, pídeme que te genere la nueva.
+  // Déjala vacía ("") si no quieres pregunta.
+  clavePregunta: "¿Cómo te llamo yo a ti?",
+  claveHash: "e7997c6f69124ebfa31d80ac1d48942dffb66ae6c6034bee9f222efb794614c8",
 
   frasePortada: "Hoy cumples un año más y estoy muy feliz de celebrarlo contigo.",
 
