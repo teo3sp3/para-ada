@@ -5,6 +5,12 @@ const DATOS = {
 
   nombre: "Adá",
 
+  // ---------- Palabra clave de la portada ----------
+  // La página pide esta palabra para abrirse. Si la cambias, avísale a Adá.
+  // Déjala vacía ("") si no quieres clave.
+  clave: "adita",
+  clavePista: "Pista: como te llamo yo a ti 😏",
+
   frasePortada: "Hoy cumples un año más y estoy muy feliz de celebrarlo contigo.",
 
   marquesina: ["Feliz cumpleaños", "1 de enero", "Gatos", "Lechuzas", "Duki", "Nirvana", "Café con leche frío", "Noches de lluvia", "Te amo"],

@@ -233,8 +233,16 @@
   /* ================= Portada: abrir el sobre ================= */
   (function () {
     var gate = $('#gate'), sobre = $('#sobre');
+    var form = $('#gate-clave'), campo = $('#gate-clave-campo'), aviso = $('#gate-aviso');
     var abierto = false;
-    sobre.addEventListener('click', function () {
+    var clave = (D.clave || '').toString().trim();
+
+    function normaliza(t) {
+      return (t || '').toString().trim().toLowerCase()
+        .normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+    }
+
+    function abrir() {
       if (abierto) return;
       abierto = true;
       sobre.classList.add('abierto');
@@ -251,6 +259,27 @@
         btnMusica.hidden = false;
         audio.play().then(function () { musicaSonando(true); }).catch(function () {});
       }
+    }
+
+    if (!clave) {
+      if (form) form.hidden = true;
+      if (aviso) aviso.hidden = true;
+      sobre.addEventListener('click', abrir);
+      return;
+    }
+
+    if (aviso && D.clavePista) aviso.textContent = D.clavePista;
+
+    sobre.addEventListener('click', function () { campo.focus(); });
+
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      if (normaliza(campo.value) === normaliza(clave)) { abrir(); return; }
+      campo.classList.remove('error');
+      void campo.offsetWidth;
+      campo.classList.add('error');
+      campo.select();
+      if (aviso) { aviso.textContent = 'Esa no es la palabra 😏'; aviso.classList.add('mal'); }
     });
   })();
 

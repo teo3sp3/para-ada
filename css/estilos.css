@@ -109,17 +109,36 @@ ol, ul { list-style: none; }
 /* ================= Portada: el sobre ================= */
 #gate {
   position: fixed; inset: 0; z-index: 300; display: flex; flex-direction: column;
-  align-items: center; justify-content: center; gap: 56px; padding: 24px;
+  align-items: center; justify-content: center; gap: 22px; padding: 24px;
   background: radial-gradient(circle at 50% 32%, #3d1233 0%, #1c0a17 58%, #0f050c 100%);
   transition: opacity .7s ease, visibility .7s ease;
 }
 #gate.fuera { opacity: 0; visibility: hidden; pointer-events: none; }
 .gate-arriba { font-family: var(--script); font-size: 1.55rem; color: var(--crema); text-align: center; }
-.gate-abajo { font-size: .85rem; letter-spacing: .06em; color: rgba(255, 244, 232, .6); text-align: center; animation: parpadeo 2.2s ease-in-out infinite; }
+.gate-aviso { font-size: .85rem; letter-spacing: .05em; color: rgba(255, 244, 232, .65); text-align: center; min-height: 1.3em; }
+.gate-aviso.mal { color: #ffa3ba; }
+.gate-clave { display: flex; flex-direction: column; align-items: center; gap: 12px; width: min(320px, 100%); }
+.gate-clave-campo {
+  width: 100%; padding: 13px 18px; border-radius: 999px; text-align: center;
+  font-family: var(--mano); font-weight: 500; font-size: 1.3rem; color: var(--crema);
+  background: rgba(255, 255, 255, .08); border: 1px solid rgba(255, 255, 255, .22);
+  outline: none; transition: border-color .2s ease;
+}
+.gate-clave-campo::placeholder { font-family: var(--mano); font-size: 1.05rem; color: rgba(255, 244, 232, .45); }
+.gate-clave-campo:focus { border-color: rgba(255, 214, 138, .7); }
+.gate-clave-campo.error { border-color: #ff7a95; animation: temblor .4s ease; }
+.gate-clave-btn { width: 100%; }
+@keyframes temblor {
+  0%, 100% { transform: translateX(0); }
+  20% { transform: translateX(-7px); }
+  40% { transform: translateX(6px); }
+  60% { transform: translateX(-4px); }
+  80% { transform: translateX(3px); }
+}
 @keyframes parpadeo { 0%, 100% { opacity: .45; } 50% { opacity: 1; } }
 
 .sobre {
-  position: relative; width: 272px; height: 176px; flex: none; padding: 0;
+  position: relative; width: 272px; height: 176px; flex: none; padding: 0; margin-top: 26px;
   perspective: 900px; border-radius: 18px;
   animation: latidoSobre 2.6s ease-in-out infinite;
 }
