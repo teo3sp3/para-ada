@@ -1,5 +1,5 @@
 // Guarda la página en el móvil para que se pueda abrir sin internet.
-const CACHE = 'ada-v1';
+const CACHE = 'ada-v2';
 const ARCHIVOS = [
   './',
   './index.html',
