@@ -298,6 +298,7 @@
     function abrir() {
       if (abierto) return;
       abierto = true;
+      guardar('claveAbierta', true);
       sobre.classList.add('abierto');
       document.body.classList.remove('bloqueado');
       var espera = reducido ? 0 : 620;
@@ -312,6 +313,12 @@
         btnMusica.hidden = false;
         audio.play().then(function () { musicaSonando(true); }).catch(function () {});
       }
+    }
+
+    if (leer('claveAbierta', false)) {
+      gate.hidden = true;
+      document.body.classList.remove('bloqueado');
+      return;
     }
 
     if (!claveHash) {
