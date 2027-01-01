@@ -1,0 +1,267 @@
+  <!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#160812">
+  <meta name="description" content="Una página hecha con mucho cariño para Adá. Feliz cumpleaños.">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Para Adá">
+  <title>Feliz cumpleaños, Adá</title>
+  <link rel="icon" href="img/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="img/icon-180.png">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body class="bloqueado">
+
+  <canvas id="cielo" aria-hidden="true"></canvas>
+  <div id="corazones" aria-hidden="true"></div>
+  <canvas id="fx" aria-hidden="true"></canvas>
+  <div id="progreso" aria-hidden="true"></div>
+
+  <!-- Portada: abrir el regalo -->
+  <div id="gate">
+    <p class="gate-arriba">¿Te acuerdas de lo que te estaba haciendo? Aquí está.</p>
+    <button class="sobre" id="sobre" type="button" aria-label="Abrir tu regalo">
+      <span class="sobre-carta">Para ti, <b id="sobre-nombre">Adá</b></span>
+      <span class="sobre-cuerpo">
+        <span class="sobre-sello" aria-hidden="true">❤</span>
+      </span>
+    </button>
+    <p class="gate-abajo">Ábrelo 👆</p>
+  </div>
+
+  <header class="hero" id="inicio">
+    <div class="globos" id="globos" aria-hidden="true"></div>
+    <p class="hero-fecha">✦ 1 de enero ✦</p>
+    <h1 class="hero-titulo">
+      <span class="hero-feliz">Feliz cumpleaños</span>
+      <strong class="hero-nombre" id="hero-nombre">Adá</strong>
+    </h1>
+    <p class="hero-frase" id="hero-frase"></p>
+
+    <a class="boton" href="#tarta">Empezar 🎂</a>
+    <p class="hero-baja" aria-hidden="true">↓</p>
+  </header>
+
+  <div class="marquesina-zona" aria-hidden="true">
+    <div class="marquesina">
+      <div class="marquesina-track" id="marquesina-track"></div>
+    </div>
+  </div>
+
+  <main>
+
+    <!-- Tarta -->
+    <section class="seccion" id="tarta">
+      <header class="cabecera revelar">
+        <span class="kicker">Lo primero</span>
+        <h2>Pide un deseo</h2>
+        <p>Sopla las velas y pide algo grande. Lo que tú quieras.</p>
+      </header>
+      <div class="tarta-zona revelar">
+        <div class="tarta" id="tarta-dibujo" aria-hidden="true">
+          <div class="velas" id="velas"></div>
+          <div class="piso piso-3"></div>
+          <div class="piso piso-2"></div>
+          <div class="piso piso-1"></div>
+          <div class="plato"></div>
+        </div>
+        <button class="boton" id="btn-soplar" type="button">Soplar las velas 🌬️</button>
+        <p class="tarta-mensaje" id="tarta-mensaje" aria-live="polite" hidden></p>
+      </div>
+    </section>
+
+    <!-- Carta -->
+    <section class="seccion" id="carta">
+      <header class="cabecera revelar">
+        <span class="kicker">Para ti</span>
+        <h2>Una carta</h2>
+        <p>Me costó decidir cómo empezar. Al final salió así.</p>
+      </header>
+      <div class="revelar" id="carta-zona">
+        <button class="carta-portada" id="carta-portada" type="button">
+          <span class="carta-icono" aria-hidden="true">💌</span>
+          <span class="carta-portada-txt">Toca para abrir tu carta</span>
+        </button>
+        <article class="papel" id="carta-papel" hidden>
+          <span class="cinta" aria-hidden="true"></span>
+          <div id="carta-texto"></div>
+          <p class="carta-firma" id="carta-firma"></p>
+          <p class="carta-ps" id="carta-ps"></p>
+        </article>
+      </div>
+    </section>
+
+    <!-- Razones -->
+    <section class="seccion" id="razones">
+      <header class="cabecera revelar">
+        <span class="kicker">Por si acaso</span>
+        <h2>Cosas que amo de ti</h2>
+        <p>Hay más, desliza 👉</p>
+      </header>
+      <div class="carrusel revelar" id="razones-carrusel" tabindex="0" aria-label="Cosas que amo de ti"></div>
+      <div class="puntos" id="razones-puntos"></div>
+    </section>
+
+    <!-- Cosas tuyas -->
+    <section class="seccion" id="gustos">
+      <header class="cabecera revelar">
+        <span class="kicker">Lo que me he ido aprendiendo</span>
+        <h2>Cosas tuyas</h2>
+        <p>Te lo he ido apuntando todo. Bueno, casi todo.</p>
+      </header>
+      <div class="gustos revelar" id="gustos-lista"></div>
+    </section>
+
+    <!-- Playlist (se oculta si no hay canciones) -->
+    <section class="seccion" id="playlist" hidden>
+      <header class="cabecera revelar">
+        <span class="kicker">Para escuchar</span>
+        <h2>Tu playlist</h2>
+        <p id="playlist-nota"></p>
+      </header>
+      <div class="revelar">
+        <a class="boton playlist-btn" id="playlist-btn" href="#" target="_blank" rel="noopener" hidden>Abrir en Spotify 🎧</a>
+        <ul class="temas" id="playlist-lista"></ul>
+      </div>
+    </section>
+
+    <!-- Abre cuando -->
+    <section class="seccion" id="abre">
+      <header class="cabecera revelar">
+        <span class="kicker">Para cuando te haga falta</span>
+        <h2>Abre cuando…</h2>
+        <p>Son para momentos distintos. Ábrelos todos si quieres, que no se gasta.</p>
+      </header>
+      <div class="sobres-grid revelar" id="sobres-grid"></div>
+    </section>
+
+    <!-- Galería (se oculta si no hay fotos) -->
+    <section class="seccion" id="galeria" hidden>
+      <header class="cabecera revelar">
+        <span class="kicker">Momentos</span>
+        <h2>Nuestras fotos</h2>
+        <p>Toca una foto para verla en grande.</p>
+      </header>
+      <div class="polaroids revelar" id="polaroids"></div>
+    </section>
+
+    <!-- Quiz -->
+    <section class="seccion" id="quiz">
+      <header class="cabecera revelar">
+        <span class="kicker">Mini test</span>
+        <h2>¿Cuánto sabes de lo mucho que te amo?</h2>
+        <p>Tranquila, aquí no se puede suspender.</p>
+      </header>
+      <div class="quiz revelar" id="quiz-caja"></div>
+    </section>
+
+    <!-- Atrapa corazones -->
+    <section class="seccion" id="atrapa">
+      <header class="cabecera revelar">
+        <span class="kicker">20 segundos</span>
+        <h2>Atrapa los corazones</h2>
+        <p>Toca todos los corazones que puedas antes de que se escapen.</p>
+      </header>
+      <div class="juego revelar" id="juego-atrapa">
+        <div class="juego-hud">
+          <span>⏱️ <b id="atrapa-tiempo">20</b>s</span>
+          <span>💖 <b id="atrapa-puntos">0</b></span>
+          <span>🏆 <b id="atrapa-record">0</b></span>
+        </div>
+        <div class="juego-lienzo">
+          <canvas id="atrapa-canvas" aria-label="Juego de atrapar corazones"></canvas>
+          <div class="juego-overlay" id="atrapa-overlay">
+            <p class="juego-overlay-titulo" id="atrapa-overlay-titulo">¿Lista?</p>
+            <p class="juego-overlay-texto" id="atrapa-overlay-texto">Cuando empiece la cuenta, toca todos los corazones que veas subir.</p>
+            <button class="boton" id="atrapa-btn" type="button">¡Jugar!</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Rasca y gana -->
+    <section class="seccion" id="rasca">
+      <header class="cabecera revelar">
+        <span class="kicker">Hay premio</span>
+        <h2>Rasca y gana</h2>
+        <p>Rasca con el dedo hasta descubrir lo que hay debajo.</p>
+      </header>
+      <div class="revelar">
+        <div class="rasca-zona" id="rasca-zona">
+          <div class="rasca-premio" id="rasca-premio"></div>
+          <canvas id="rasca-canvas" aria-label="Tarjeta para rascar"></canvas>
+        </div>
+        <div class="rasca-pie">
+          <p class="rasca-aviso" id="rasca-aviso" aria-live="polite">👆 Rasca aquí</p>
+          <button class="boton boton-fantasma" id="rasca-btn" type="button" hidden>Rascar otra vez</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Dulce o picante -->
+    <section class="seccion" id="eleccion">
+      <header class="cabecera revelar">
+        <span class="kicker">Elige tú</span>
+        <h2>¿Dulce o picante?</h2>
+        <p>No hace falta elegir solo uno, pero por algo se empieza.</p>
+      </header>
+      <div class="elegir revelar" id="elegir-caja"></div>
+    </section>
+
+    <!-- Botón prohibido -->
+    <section class="seccion" id="boton">
+      <header class="cabecera revelar">
+        <span class="kicker">Prohibido</span>
+        <h2>No toques este botón</h2>
+        <p>Y en serio, no lo toques.</p>
+      </header>
+      <div class="boton-zona revelar">
+        <button class="boton-prohibido" id="boton-prohibido" type="button">NO TOCAR 🚫</button>
+        <p class="boton-respuesta" id="boton-respuesta" aria-live="polite"></p>
+      </div>
+    </section>
+
+    <!-- Final -->
+    <section class="seccion final" id="final">
+      <div class="revelar">
+        <span class="final-corazon" aria-hidden="true">💖</span>
+        <h2 class="final-titulo" id="final-titulo">Te amo mucho</h2>
+        <p class="final-texto" id="final-texto"></p>
+        <p class="final-firma" id="final-firma"></p>
+        <a class="boton boton-fantasma" href="#inicio">Volver a empezar ↑</a>
+      </div>
+    </section>
+
+  </main>
+
+  <button id="btn-musica" type="button" aria-label="Poner o quitar la música" aria-pressed="false" hidden>♫</button>
+
+  <!-- Sobre abierto (modal) -->
+  <div class="modal" id="modal" hidden>
+    <div class="modal-fondo" data-cerrar></div>
+    <div class="modal-panel" role="dialog" aria-modal="true" aria-labelledby="modal-titulo">
+      <span class="modal-emoji" id="modal-emoji" aria-hidden="true"></span>
+      <h3 id="modal-titulo"></h3>
+      <p id="modal-texto"></p>
+      <button class="boton" type="button" data-cerrar>Guardar en el corazón 💌</button>
+    </div>
+  </div>
+
+  <!-- Foto en grande -->
+  <div class="lightbox" id="lightbox" hidden>
+    <img id="lightbox-img" alt="">
+    <p id="lightbox-pie"></p>
+  </div>
+
+  <noscript><p style="padding:24px;color:#fff;text-align:center">Activa JavaScript para ver esta página 💌</p></noscript>
+
+  <script src="js/datos.js" defer></script>
+  <script src="js/juegos.js" defer></script>
+  <script src="js/app.js" defer></script>
+</body>
+</html>
